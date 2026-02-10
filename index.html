@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 60px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    
+    h2{
+      margin-bottom: 10px;
+      color: #ff4d6d;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #ff4d6d;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .yes:hover {
+      background: #e63956;
+      transform: scale(1.1);
+    }
+
+    .no {
+      background: #ccc;
+      color: #333;
+      position: relative;
+    }
+
+    .message {
+      margin-top: 25px;
+      font-size: 22px;
+      color: #ff4d6d;
+      display: none;
+    }
+
+    .photo {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .photo img {
+      width: 220px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Confetti canvas */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="/hold-me-down.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+
+    <h2>ყველაზე ლამაზ გოგოს მთელ სამყაროში</h2>
+    <h1>იქნები ჩემი მეწყვილე? ❤️</h1>
+
+    <div class="buttons" id="buttons">
+      <button class="yes" onclick="sayYes()">კი 💖</button>
+      <button class="no" onclick="sayNo(this)">არა 💔</button>
+    </div>
+
+    <div class="message" id="message">
+       😍❤️😍❤️😍❤️😍❤️😍❤️
+    </div>
+
+    <div class="photo" id="photo">
+      <img src="/5422030B-4BD3-4043-802C-BA4669EE42AB.jpeg" alt="Her Photo">
+    </div>
+
+  </div>
+
+  <script>
+    function sayYes() {
+      document.getElementById('message').style.display = 'block';
+      document.getElementById('photo').style.display = 'block';
+
+      const music = document.getElementById('bgMusic');
+      music.play();
+
+      startConfetti();
+    }
+
+    function sayNo(btn) {
+      document.getElementById('message').style.display = 'none';
+      document.getElementById('photo').style.display = 'none';
+      
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+
+      btn.style.position = 'absolute';
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+
+      const newYes = document.createElement('button');
+      newYes.innerHTML = 'კი 💖';
+      newYes.className = 'yes';
+      newYes.onclick = sayYes;
+
+      document.getElementById('buttons').appendChild(newYes);
+    }
+
+    /* 🎉 CONFETTI FUNCTION */
+    function startConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const confetti = [];
+      const colors = ['#ff4d6d', '#ff85a1', '#ffd6e0', '#ffffff', '#ffc2d1'];
+
+      for (let i = 0; i < 150; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 6 + 4,
+          d: Math.random() * 50,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.floor(Math.random() * 10) - 10
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        confetti.forEach((c, i) => {
+          ctx.beginPath();
+          ctx.fillStyle = c.color;
+          ctx.fillRect(c.x, c.y, c.r, c.r);
+        });
+
+        update();
+      }
+
+      function update() {
+        confetti.forEach((c) => {
+          c.y += Math.cos(c.d) + 2;
+          c.x += Math.sin(c.d);
+
+          if (c.y > canvas.height) {
+            c.y = -10;
+            c.x = Math.random() * canvas.width;
+          }
+        });
+      }
+
+      setInterval(draw, 20);
+    }
+  </script>
+</body>
+</html>
